@@ -27,10 +27,13 @@ from .design import (
 )
 from .models import Claim, Side
 from .pipeline import Result
+from .presentation import enhance_report
 from .report import LLM_TAG, badge_markdown
 
-CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; "
-       "script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'")
+CSP = (
+    "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; "
+    "script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+)
 
 N_SEG_COLOURS = 6
 
@@ -41,8 +44,13 @@ def _e(text: object) -> str:
 
 def _json_for_script(data: object) -> str:
     raw = json.dumps(data, ensure_ascii=False, sort_keys=False)
-    return raw.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e") \
-              .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    return (
+        raw.replace("&", "\\u0026")
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
 
 
 def segment_vars(result: Result) -> dict[str, str]:
@@ -290,70 +298,85 @@ def _sw(seg: str, vars_: dict[str, str]) -> str:
 
 
 def _figures(result: Result) -> str:
-    cells = "".join(f'<div><dt>{_e(label)}</dt><dd>{n}</dd></div>' for n, label in key_figures(result))
+    cells = "".join(f"<div><dt>{_e(label)}</dt><dd>{n}</dd></div>" for n, label in key_figures(result))
     return f'<dl class="figs">{cells}</dl>'
 
 
 def _team(people: list[tuple[str, str]], cls: str, n_max: int, vars_: dict[str, str]) -> str:
-    dots = "".join(f'<i class="dot" style="--c:{vars_.get(seg, "var(--ink2)")}" title="{_e(p)}, {_e(seg)}"></i>'
-                   for p, seg in people)
-    return (f'<span class="team {cls}"><span class="run">{dots}</span>'
-            f'<b class="cnt">{len(people)}</b></span>')
+    dots = "".join(
+        f'<i class="dot" style="--c:{vars_.get(seg, "var(--ink2)")}" title="{_e(p)}, {_e(seg)}"></i>'
+        for p, seg in people
+    )
+    return f'<span class="team {cls}"><span class="run">{dots}</span><b class="cnt">{len(people)}</b></span>'
 
 
 def _rope_row(r: Rope, n_max: int, vars_: dict[str, str]) -> str:
     t = r.tension
-    label = (f"{display_label(t.label)}, strength {t.strength:.0f}: {len(r.against)} against, {len(r.for_)} for. "
-             "Show this tension")
-    return (f'<li><button type="button" class="rope-row" data-topic="{_e(t.topic_id)}" aria-pressed="false" '
-            f'aria-label="{_e(label)}"><span class="rl"><span class="rname">{_e(display_label(t.label))}</span>'
-            f'<span class="rstr">strength <span class="num">{t.strength:.0f}</span></span></span>'
-            f'<span class="rope" style="--n:{n_max}" aria-hidden="true">'
-            f'{_team(r.against, "against", n_max, vars_)}{_team(r.for_, "for", n_max, vars_)}</span>'
-            f'</button></li>')
+    label = (
+        f"{display_label(t.label)}, strength {t.strength:.0f}: {len(r.against)} against, {len(r.for_)} for. "
+        "Show this tension"
+    )
+    return (
+        f'<li><button type="button" class="rope-row" data-topic="{_e(t.topic_id)}" aria-pressed="false" '
+        f'aria-label="{_e(label)}"><span class="rl"><span class="rname">{_e(display_label(t.label))}</span>'
+        f'<span class="rstr">strength <span class="num">{t.strength:.0f}</span></span></span>'
+        f'<span class="rope" style="--n:{n_max}" aria-hidden="true">'
+        f"{_team(r.against, 'against', n_max, vars_)}{_team(r.for_, 'for', n_max, vars_)}</span>"
+        f"</button></li>"
+    )
 
 
 def _map(result: Result, vars_: dict[str, str]) -> str:
     rs = ropes(result)
-    legend = "".join(f'<li>{_sw(seg, vars_)}{_e(seg)} <span class="num">{n}</span></li>'
-                     for seg, n in result.segments().items())
+    legend = "".join(
+        f'<li>{_sw(seg, vars_)}{_e(seg)} <span class="num">{n}</span></li>' for seg, n in result.segments().items()
+    )
     legend += "<li>One dot is one participant</li>"
-    head = ('<div class="map-head"><h2 id="map-h">Who pulls which way</h2>'
-            f'<ul class="legend" aria-label="Legend">{legend}</ul></div>')
+    head = (
+        '<div class="map-head"><h2 id="map-h">Who pulls which way</h2>'
+        f'<ul class="legend" aria-label="Legend">{legend}</ul></div>'
+    )
     if not rs:
-        return (f'<section class="map" aria-labelledby="map-h">{head}'
-                '<p>No topic crossed the tension threshold, so there is no tug of war to draw. '
-                'See where people agree below.</p></section>')
+        return (
+            f'<section class="map" aria-labelledby="map-h">{head}'
+            "<p>No topic crossed the tension threshold, so there is no tug of war to draw. "
+            "See where people agree below.</p></section>"
+        )
     n_max = max(max(len(r.against), len(r.for_)) for r in rs) or 1
     rows = "".join(_rope_row(r, n_max, vars_) for r in rs)
-    return (f'<section class="map" aria-labelledby="map-h">{head}'
-            '<div class="rhead" aria-hidden="true"><span>Topic, select to filter</span>'
-            '<span class="dir"><span>against</span><span>for</span></span></div>'
-            f'<ol class="ropes">{rows}</ol></section>')
+    return (
+        f'<section class="map" aria-labelledby="map-h">{head}'
+        '<div class="rhead" aria-hidden="true"><span>Topic, select to filter</span>'
+        '<span class="dir"><span>against</span><span>for</span></span></div>'
+        f'<ol class="ropes">{rows}</ol></section>'
+    )
 
 
 def _quote(c: Claim, vars_: dict[str, str]) -> str:
     llm = f' <span class="llm">{LLM_TAG} pick</span>' if c.origin == "llm" else ""
-    return (f'<button type="button" class="quote" data-claim="{_e(c.id)}" data-segment="{_e(c.segment)}" '
-            f'data-text="{_e(c.quote.lower())}" aria-pressed="false" aria-controls="panel">'
-            f'<span class="q-text">\u201c{_e(c.quote)}\u201d</span>'
-            f'<span class="q-meta">{_sw(c.segment, vars_)}<span>{_e(c.participant)}, {_e(c.segment)}</span>'
-            f'<span class="mono">{_e(c.line_ref)}</span>{llm}</span></button>')
+    return (
+        f'<button type="button" class="quote" data-claim="{_e(c.id)}" data-segment="{_e(c.segment)}" '
+        f'data-text="{_e(c.quote.lower())}" aria-pressed="false" aria-controls="panel">'
+        f'<span class="q-text">\u201c{_e(c.quote)}\u201d</span>'
+        f'<span class="q-meta">{_sw(c.segment, vars_)}<span>{_e(c.participant)}, {_e(c.segment)}</span>'
+        f'<span class="mono">{_e(c.line_ref)}</span>{llm}</span></button>'
+    )
 
 
 def _segs(segments: dict[str, int], vars_: dict[str, str]) -> str:
     if not segments:
         return ""
-    inner = "".join(f'<span>{_sw(s, vars_)}{_e(s)} <span class="num">{n}</span></span>'
-                    for s, n in segments.items())
+    inner = "".join(f'<span>{_sw(s, vars_)}{_e(s)} <span class="num">{n}</span></span>' for s, n in segments.items())
     return f'<p class="segs">{inner}</p>'
 
 
 def _side(name: str, side: Side, cm: dict[str, Claim], vars_: dict[str, str]) -> str:
     n = len(side.participants)
     quotes = "".join(_quote(cm[cid], vars_) for cid in side.quotes if cid in cm)
-    return (f'<section class="side"><h4>{name} <span class="num">{n} {plural(n, "person", "people")}</span></h4>'
-            f'{_segs(side.segments, vars_)}{quotes}</section>')
+    return (
+        f'<section class="side"><h4>{name} <span class="num">{n} {plural(n, "person", "people")}</span></h4>'
+        f"{_segs(side.segments, vars_)}{quotes}</section>"
+    )
 
 
 def _tensions(result: Result, vars_: dict[str, str]) -> str:
@@ -362,12 +385,18 @@ def _tensions(result: Result, vars_: dict[str, str]) -> str:
     for t in result.tensions:
         segs = sorted(t.segment_breakdown)
         llm_label = f' <span class="llm">{LLM_TAG} label: {_e(t.llm_label)}</span>' if t.llm_label else ""
-        llm_sum = (f'<p class="llm-sum"><span class="llm">{LLM_TAG}</span>{_e(t.llm_summary)}</p>'
-                   if t.llm_summary else "")
-        rows = "".join(f'<tr><td>{_sw(s, vars_)} {_e(s)}</td><td>{r["against"]}</td><td>{r["for"]}</td>'
-                       f'<td>{r["mixed"]}</td></tr>' for s, r in t.segment_breakdown.items())
-        mixed = (f'<p class="formula">Said both (within-person contradiction): '
-                 f'{_e(", ".join(t.mixed_participants))}</p>' if t.mixed_participants else "")
+        llm_sum = (
+            f'<p class="llm-sum"><span class="llm">{LLM_TAG}</span>{_e(t.llm_summary)}</p>' if t.llm_summary else ""
+        )
+        rows = "".join(
+            f"<tr><td>{_sw(s, vars_)} {_e(s)}</td><td>{r['against']}</td><td>{r['for']}</td><td>{r['mixed']}</td></tr>"
+            for s, r in t.segment_breakdown.items()
+        )
+        mixed = (
+            f'<p class="formula">Said both (within-person contradiction): {_e(", ".join(t.mixed_participants))}</p>'
+            if t.mixed_participants
+            else ""
+        )
         out.append(
             f'<article class="item tension" id="t-{_e(t.topic_id)}" data-topic="{_e(t.topic_id)}" '
             f'data-segments="{_e("|".join(segs))}">'
@@ -375,12 +404,13 @@ def _tensions(result: Result, vars_: dict[str, str]) -> str:
             f'<p class="i-fig"><b class="num">{t.strength:.0f}</b>strength</p></div>'
             f'<p class="i-line">{_e(t.headline)}</p>{llm_sum}'
             f'<div class="sides">{_side("Against", t.side_against, cm, vars_)}'
-            f'{_side("For", t.side_for, cm, vars_)}</div>'
+            f"{_side('For', t.side_for, cm, vars_)}</div>"
             f'<div class="tbl"><table><caption class="small" style="text-align:left;padding-bottom:4px">'
             f'Stance by segment</caption><thead><tr><th scope="col">Segment</th><th scope="col">Against</th>'
             f'<th scope="col">For</th><th scope="col">Said both</th></tr></thead><tbody>{rows}</tbody></table></div>'
             f'{mixed}<p class="formula">Strength: balance {t.balance} \u00d7 coverage {t.coverage} \u00d7 '
-            f'(0.5 + 0.5 \u00d7 separation {t.separation}) \u00d7 100 = {t.strength}</p></article>')
+            f"(0.5 + 0.5 \u00d7 separation {t.separation}) \u00d7 100 = {t.strength}</p></article>"
+        )
     if not out:
         out.append('<p class="item">No tensions met the strength threshold.</p>')
     return "".join(out)
@@ -398,7 +428,8 @@ def _consensus(result: Result, vars_: dict[str, str]) -> str:
             f'data-segments="{_e("|".join(sorted(c.segments)))}">'
             f'<div class="i-head"><h3>{_e(display_label(c.label))}{llm_label}</h3>'
             f'<p class="i-fig"><b class="num">{c.agreement:.0%}</b>agree, {mood}</p></div>'
-            f'<p class="i-line">{_e(c.headline)}</p>{_segs(c.segments, vars_)}{quotes}</article>')
+            f'<p class="i-line">{_e(c.headline)}</p>{_segs(c.segments, vars_)}{quotes}</article>'
+        )
     if not out:
         out.append('<p class="item">No topic reached the consensus threshold.</p>')
     return "".join(out)
@@ -417,16 +448,19 @@ def _options(result: Result) -> tuple[str, str]:
     return segs, tops
 
 
+@enhance_report
 def to_html(result: Result) -> str:
     data = result.to_dict()
     vars_ = segment_vars(result)
     title = _e(result.title)
     llm_note = ""
     if result.llm.get("used"):
-        llm_note = (f'<p class="llm-note">Items tagged {LLM_TAG} were written by a model you opted into. '
-                    "Every quote, including model picks, was verified word for word.</p>")
+        llm_note = (
+            f'<p class="llm-note">Items tagged {LLM_TAG} were written by a model you opted into. '
+            "Every quote, including model picks, was verified word for word.</p>"
+        )
     seg_opts, topic_opts = _options(result)
-    style = (font_face_css(mono=True) + f":root{{--sans:{SANS};--mono:{MONO}}}" + STYLE)
+    style = font_face_css(mono=True) + f":root{{--sans:{SANS};--mono:{MONO}}}" + STYLE
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -477,7 +511,7 @@ def to_html(result: Result) -> str:
 <footer>
 <div class="wrap">
 <p class="lockup"><b>{TOOL}</b><span>{FAMILY}</span><span>{REPO_URL}</span></p>
-<p class="small">Generated locally by {TOOL} {_e(str(data['version']))}. Nothing left this machine unless you
+<p class="small">Generated locally by {TOOL} {_e(str(data["version"]))}. Nothing left this machine unless you
 opted into an LLM. Badge: <code>{_e(badge_markdown(result))}</code></p>
 </div>
 </footer>
