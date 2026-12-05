@@ -1,0 +1,17 @@
+# Interview P02 - Owen Brooks, Ops manager, Fieldnote Studio (12 people)
+# Recorded 2026-10-14. Interviewer: Sam.
+
+Sam: What made you pick Quillstack?
+Owen: It was the cheapest helpdesk that didn't look like it was built in 2009.
+Owen: But the per-seat pricing hurts as we grow; adding two seasonal agents costs us more than our design software.
+Sam: What would fix that?
+Owen: I want a flat price for small teams, even if it has fewer features.
+Sam: And day-to-day?
+Owen: The notifications are overwhelming.
+I mute the desktop alerts every morning so I can actually focus.
+Sam: How about the AI reply suggestions?
+Owen: I love the AI suggested replies, they save my agents real time on the boring tickets.
+Sam: Any integrations you depend on?
+Owen: The Slack integration is fantastic, we live in Slack anyway.
+Sam: How was onboarding?
+Owen: The onboarding webinar was a waste of an hour. Setup should be self-serve.

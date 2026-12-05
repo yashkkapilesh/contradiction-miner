@@ -1,0 +1,14 @@
+# Interview P07 - Hannah Weiss, VP Customer Experience, Corvid Health (900 people)
+# Interviewer: Sam. Notes cleaned up from the call recording.
+
+Sam: What does success look like for your team?
+Hannah: Compliance first. Every customer reply is reviewed in a regulated industry.
+Hannah: Per-seat pricing is worth it for us because every agent needs audit history.
+Sam: What about notifications?
+Hannah: My supervisors depend on the digest alerts every morning. The notifications are really helpful.
+Sam: And the AI features?
+Hannah: We don't want AI suggested replies anywhere near patient messages.
+Sam: Integrations?
+Hannah: The Slack integration is useful for our escalation room.
+Sam: How was onboarding?
+Hannah: The onboarding program and the training sessions were excellent; we expect that level of support.

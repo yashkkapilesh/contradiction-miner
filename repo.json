@@ -1,0 +1,6 @@
+{
+  "name": "contradiction-miner",
+  "description": "Research synthesis that surfaces disagreement instead of averaging it away. Turns interviews and feedback into tensions (Segment A wants X, Segment B wants not-X), each backed by verbatim, code-verified quotes. Local-first Python CLI, interactive HTML viewer and shareable SVG tension map. No API key needed.",
+  "topics": ["product-management", "user-research", "research-synthesis", "qualitative-research", "customer-feedback", "interviews", "business-analysis", "python", "cli", "local-first", "agent-skills", "ux-research"],
+  "homepage": ""
+}

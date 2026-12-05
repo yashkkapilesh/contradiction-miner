@@ -1,0 +1,52 @@
+name: contradiction-miner
+description: Surface tensions (who disagrees about what) in research notes and feedback, with verbatim-verified quotes.
+author: yashkkapilesh
+branding:
+  icon: git-pull-request
+  color: orange
+inputs:
+  paths:
+    description: Space-separated files or folders to analyze
+    required: true
+  segments:
+    description: Optional path to segments.csv
+    required: false
+    default: ""
+  out:
+    description: Output folder for reports
+    required: false
+    default: contradiction-miner-report
+  max-tensions:
+    description: Fail the step if more than this many tensions are found (empty = never fail)
+    required: false
+    default: ""
+  args:
+    description: Extra CLI arguments (e.g. --redact --segment-by plan)
+    required: false
+    default: "--redact"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      with:
+        python-version: "3.12"
+    - name: Install contradiction-miner
+      shell: bash
+      run: python -m pip install "${GITHUB_ACTION_PATH}"
+    - name: Run analysis
+      shell: bash
+      env:
+        CM_PATHS: ${{ inputs.paths }}
+        CM_SEGMENTS: ${{ inputs.segments }}
+        CM_OUT: ${{ inputs.out }}
+        CM_MAX: ${{ inputs.max-tensions }}
+        CM_ARGS: ${{ inputs.args }}
+      run: |
+        set -euo pipefail
+        read -r -a paths <<< "$CM_PATHS"
+        read -r -a extra <<< "$CM_ARGS"
+        cmd=(contradiction-miner analyze "${paths[@]}" -o "$CM_OUT" "${extra[@]}")
+        if [ -n "$CM_SEGMENTS" ]; then cmd+=(-s "$CM_SEGMENTS"); fi
+        if [ -n "$CM_MAX" ]; then cmd+=(--max-tensions "$CM_MAX"); fi
+        "${cmd[@]}"
+        cat "$CM_OUT/tensions.md" >> "$GITHUB_STEP_SUMMARY"

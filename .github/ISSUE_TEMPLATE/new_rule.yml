@@ -1,0 +1,30 @@
+name: New rule / lexicon entry / source format
+description: Propose a stance word, phrase, concept group, or a new input format
+labels: [rule]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Positive/negative word or phrase
+        - Negator / booster / contrastive
+        - Concept group (words that mean the same product area)
+        - Stopword
+        - New source format (parser)
+    validations:
+      required: true
+  - type: textarea
+    id: entry
+    attributes:
+      label: Proposed entry
+      description: e.g. `"rage quit": -1.5` or `"exports": ["export", "csv", "download"]`
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example sentences (anonymised)
+      description: At least one sentence that is scored or grouped wrongly today, and how it should be.
+    validations:
+      required: true

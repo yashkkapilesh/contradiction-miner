@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:04,000
+Interviewer: Dev, how does your team use Quillstack?
+
+2
+00:00:04,500 --> 00:00:10,000
+Dev: We run IT support for 6,000 employees, so admin controls and audit logs matter most.
+
+3
+00:00:10,500 --> 00:00:16,000
+Dev: Honestly the pricing is reasonable compared to the enterprise tools we left.
+
+4
+00:00:16,500 --> 00:00:22,000
+Dev: I would pay more for a sandbox and SSO enforcement.
+
+5
+00:00:22,500 --> 00:00:28,000
+Dev: The alerts are critical. My on-call engineers rely on the escalation notifications at night.
+
+6
+00:00:28,500 --> 00:00:34,000
+Dev: The Slack integration is great, our incident channel is driven by it.
+
+7
+00:00:34,500 --> 00:00:40,000
+Dev: Search is slow, and that is frustrating when an outage creates 400 tickets.
+
+8
+00:00:40,500 --> 00:00:46,000
+Dev: We need a dedicated onboarding manager for a rollout this size.

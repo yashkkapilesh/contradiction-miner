@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "contradiction-miner"
+version = "0.1.0"
+description = "Research synthesis that surfaces disagreement instead of averaging it away: tensions backed by verbatim, code-verified quotes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "yashkkapilesh" }]
+keywords = ["product-management", "user-research", "synthesis", "interviews", "feedback", "tensions", "qualitative"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Text Processing :: Linguistic",
+  "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/yashkkapilesh/contradiction-miner"
+Issues = "https://github.com/yashkkapilesh/contradiction-miner/issues"
+Changelog = "https://github.com/yashkkapilesh/contradiction-miner/blob/main/CHANGELOG.md"
+
+[project.scripts]
+contradiction-miner = "contradiction_miner.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contradiction_miner"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/corpus" = "contradiction_miner/demo_corpus"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "skill", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "E501"]
+"src/contradiction_miner/html.py" = ["E501"]

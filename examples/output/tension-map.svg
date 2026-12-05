@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Tension map: Quillstack helpdesk interviews (demo)">
+<title>Tension map: Quillstack helpdesk interviews (demo)</title>
+<rect width="1200" height="630" rx="24" fill="#fbfaf7"/>
+<g font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif">
+<text x="56" y="78" font-size="40" font-weight="800" fill="#111827">Tension map</text>
+<text x="56" y="114" font-size="22" fill="#4b5563">Quillstack helpdesk interviews (demo)</text>
+<text x="1144" y="78" font-size="20" text-anchor="end" fill="#6b7280">4 tensions · 2 consensus</text>
+<text x="1144" y="106" font-size="16" text-anchor="end" fill="#6b7280">27 participants · 72 verified quotes</text>
+<rect x="56" y="140" width="16" height="16" rx="4" fill="#2563eb"/>
+<text x="80" y="154" font-size="16" fill="#374151">Enterprise</text>
+<rect x="186" y="140" width="16" height="16" rx="4" fill="#ea580c"/>
+<text x="210" y="154" font-size="16" fill="#374151">SMB</text>
+<text x="750" y="182" font-size="14" text-anchor="end" fill="#9ca3af">← against</text>
+<text x="770" y="182" font-size="14" fill="#9ca3af">for →</text>
+<rect x="40" y="190" width="1120" height="66" rx="14" fill="#ffffff"/>
+<text x="60" y="220" font-size="24" font-weight="700" fill="#111827">notifications</text>
+<text x="60" y="244" font-size="15" fill="#6b7280">Enterprise vs SMB · strength 93</text>
+<rect x="710.0" y="206" width="48.0" height="34" rx="6" fill="#2563eb" opacity="0.7"/>
+<rect x="460.0" y="206" width="248.0" height="34" rx="6" fill="#ea580c" opacity="0.7"/>
+<text x="452.0" y="229" font-size="16" text-anchor="end" fill="#374151">6</text>
+<rect x="760.0" y="206" width="298.0" height="34" rx="6" fill="#2563eb" opacity="0.95"/>
+<text x="1068.0" y="229" font-size="16" text-anchor="start" fill="#374151">6</text>
+<line x1="760" y1="198" x2="760" y2="248" stroke="#111827" stroke-width="2"/>
+<rect x="40" y="268" width="1120" height="66" rx="14" fill="#f5f3ee"/>
+<text x="60" y="298" font-size="24" font-weight="700" fill="#111827">pricing</text>
+<text x="60" y="322" font-size="15" fill="#6b7280">Enterprise vs SMB · strength 83</text>
+<rect x="460.0" y="284" width="298.0" height="34" rx="6" fill="#ea580c" opacity="0.7"/>
+<text x="452.0" y="307" font-size="16" text-anchor="end" fill="#374151">6</text>
+<rect x="760.0" y="284" width="248.0" height="34" rx="6" fill="#2563eb" opacity="0.95"/>
+<text x="1018.0" y="307" font-size="16" text-anchor="start" fill="#374151">5</text>
+<line x1="760" y1="276" x2="760" y2="326" stroke="#111827" stroke-width="2"/>
+<rect x="40" y="346" width="1120" height="66" rx="14" fill="#ffffff"/>
+<text x="60" y="376" font-size="24" font-weight="700" fill="#111827">ai suggestions</text>
+<text x="60" y="400" font-size="15" fill="#6b7280">Enterprise vs SMB · strength 67</text>
+<rect x="660.0" y="362" width="98.0" height="34" rx="6" fill="#2563eb" opacity="0.7"/>
+<rect x="610.0" y="362" width="48.0" height="34" rx="6" fill="#ea580c" opacity="0.7"/>
+<text x="602.0" y="385" font-size="16" text-anchor="end" fill="#374151">3</text>
+<rect x="760.0" y="362" width="48.0" height="34" rx="6" fill="#2563eb" opacity="0.95"/>
+<rect x="810.0" y="362" width="98.0" height="34" rx="6" fill="#ea580c" opacity="0.95"/>
+<text x="918.0" y="385" font-size="16" text-anchor="start" fill="#374151">3</text>
+<line x1="760" y1="354" x2="760" y2="404" stroke="#111827" stroke-width="2"/>
+<rect x="40" y="424" width="1120" height="66" rx="14" fill="#f5f3ee"/>
+<text x="60" y="454" font-size="24" font-weight="700" fill="#111827">onboarding</text>
+<text x="60" y="478" font-size="15" fill="#6b7280">Enterprise vs SMB · strength 60</text>
+<rect x="560.0" y="440" width="198.0" height="34" rx="6" fill="#ea580c" opacity="0.7"/>
+<text x="552.0" y="463" font-size="16" text-anchor="end" fill="#374151">4</text>
+<rect x="760.0" y="440" width="248.0" height="34" rx="6" fill="#2563eb" opacity="0.95"/>
+<rect x="1010.0" y="440" width="48.0" height="34" rx="6" fill="#ea580c" opacity="0.95"/>
+<text x="1068.0" y="463" font-size="16" text-anchor="start" fill="#374151">6</text>
+<line x1="760" y1="432" x2="760" y2="482" stroke="#111827" stroke-width="2"/>
+<text x="56" y="600" font-size="15" fill="#9ca3af">Every quote verified verbatim against its source · generated locally by contradiction-miner</text>
+</g></svg>
