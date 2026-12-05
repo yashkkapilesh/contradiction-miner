@@ -94,12 +94,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _summary(result: Result) -> str:
-    lines = [f"contradiction-miner {__version__}: {len(result.tensions)} tensions, "
-             f"{len(result.consensus)} consensus, {len(result.claims)} verified quotes "
-             f"({len(result.rejected)} rejected) from {len(result.participants)} participants"]
-    for i, t in enumerate(result.tensions[:5], 1):
-        lines.append(f"  {i}. [{t.strength:5.1f}] {t.label}: {t.headline}")
-    return "\n".join(lines)
+    from .terminal import summary
+
+    return summary(result, sys.stderr)
 
 
 def _run_analysis(args: argparse.Namespace, paths: list[str], segments: str | None) -> int:
@@ -150,9 +147,10 @@ def _run_analysis(args: argparse.Namespace, paths: list[str], segments: str | No
             (out / OUTPUT_NAMES[fmt]).write_text(renderers[fmt](result), encoding="utf-8")
         if not args.quiet:
             print(_summary(result), file=sys.stderr)
-            print(f"Wrote {', '.join(OUTPUT_NAMES[f] for f in formats)} to {out}/", file=sys.stderr)
+            print(f"\nWrote {len(formats)} {'file' if len(formats) == 1 else 'files'} to {out}/\n  "
+                  f"{', '.join(OUTPUT_NAMES[f] for f in formats)}", file=sys.stderr)
             if "html" in formats:
-                print(f"Open {out / OUTPUT_NAMES['html']} in a browser, or: contradiction-miner serve {out}",
+                print(f"Open {out / OUTPUT_NAMES['html']}\n  or run: contradiction-miner serve {out}",
                       file=sys.stderr)
             print(f"Badge: {badge_markdown(result)}", file=sys.stderr)
     else:
@@ -162,7 +160,10 @@ def _run_analysis(args: argparse.Namespace, paths: list[str], segments: str | No
         if not args.quiet and formats != ["md"]:
             print(_summary(result), file=sys.stderr)
     if args.max_tensions is not None and len(result.tensions) > args.max_tensions:
-        print(f"FAIL: {len(result.tensions)} tensions > --max-tensions {args.max_tensions}", file=sys.stderr)
+        from .terminal import use_color
+
+        msg = f"FAIL: {len(result.tensions)} tensions > --max-tensions {args.max_tensions}"
+        print(f"\x1b[31m{msg}\x1b[0m" if use_color(sys.stderr) else msg, file=sys.stderr)
         return EXIT_GATE
     return EXIT_OK
 

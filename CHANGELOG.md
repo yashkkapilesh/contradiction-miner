@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Redesigned every visual surface around a tug of war: one rope per tension, people against pulling
+  left, people for pulling right, one dot per participant coloured by segment.
+- HTML viewer: the finding as the title in a cobalt band, key figures inline, the rope picture as a
+  topic filter, server-rendered tensions and consensus, a source panel that docks under the quote on
+  phones, dark mode (`prefers-color-scheme` or `data-theme`), embedded Schibsted Grotesk and JetBrains Mono.
+- Share card: 1200x630 with measured text fitting and truncation, embedded font, family footer lockup.
+- Terminal summary: bold finding, aligned rope per tension in 80 columns, colour only on a TTY
+  (respects `NO_COLOR`), ASCII fallback.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

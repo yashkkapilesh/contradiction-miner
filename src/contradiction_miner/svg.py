@@ -1,90 +1,158 @@
-"""The shareable "tension map" card: a self-contained 1200x630 SVG (no fonts, no images)."""
+"""The share card: a self-contained 1200x630 SVG tug of war (embedded font, no images, no links).
+
+Layout: a cobalt band with the finding as the headline, then one rope per tension
+(people against pull left, people for pull right, one dot per participant coloured
+by segment), then the family footer lockup.
+"""
 
 from __future__ import annotations
 
 from xml.sax.saxutils import escape
 
+from .design import (
+    COBALT,
+    FAMILY,
+    INK,
+    INK_2,
+    PAPER,
+    REPO_URL,
+    RULE,
+    SANS,
+    TOOL,
+    finding,
+    fit_text,
+    font_face_css,
+    ropes,
+    segment_colors,
+    text_width,
+    truncate,
+)
 from .pipeline import Result
 
+__all__ = ["H", "W", "segment_colors", "to_svg"]
+
 W, H = 1200, 630
-PALETTE = ["#2563eb", "#ea580c", "#059669", "#9333ea", "#db2777", "#0891b2", "#ca8a04", "#4b5563"]
-FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+M = 64  # outer margin
+MAX_ROWS = 4
+ON_BAND = "#FFFFFF"
+ON_BAND_2 = "#DCE3FF"
 
 
 def _x(text: object) -> str:
     return escape(str(text), {'"': "&quot;", "'": "&#39;"})
 
 
-def _trunc(text: str, n: int) -> str:
-    return text if len(text) <= n else text[: n - 1].rstrip() + "…"
+def _text(x: float, y: float, s: str, size: int, fill: str = INK, weight: int = 400,
+          anchor: str = "start", extra: str = "") -> str:
+    a = f' text-anchor="{anchor}"' if anchor != "start" else ""
+    return (f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}" font-weight="{weight}" fill="{fill}"{a}{extra}>'
+            f"{_x(s)}</text>")
 
 
-def segment_colors(result: Result) -> dict[str, str]:
-    return {seg: PALETTE[i % len(PALETTE)] for i, seg in enumerate(result.segments())}
-
-
-def to_svg(result: Result, max_rows: int = 5) -> str:
+def to_svg(result: Result, max_rows: int = MAX_ROWS) -> str:
     colors = segment_colors(result)
-    rows = result.tensions[:max_rows]
+    title = finding(result)
+    inner = W - 2 * M
+
+    # --- band: kicker + finding
+    kicker = truncate(f"Tension map for {result.title}", inner, 22, 500)
+    size, lines = fit_text(title, inner, (64, 60, 56, 52, 48), 2, 800)
+    base = M + 20
+    head_y = [base + round(size * 1.12) + i * round(size * 1.04) for i in range(len(lines))]
+    band_h = head_y[-1] + 44
+
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-        f'role="img" aria-label="Tension map: {_x(result.title)}">',
-        f'<title>Tension map: {_x(result.title)}</title>',
-        f'<rect width="{W}" height="{H}" rx="24" fill="#fbfaf7"/>',
-        f'<g font-family="{_x(FONT)}">',
-        '<text x="56" y="78" font-size="40" font-weight="800" fill="#111827">Tension map</text>',
-        f'<text x="56" y="114" font-size="22" fill="#4b5563">{_x(_trunc(result.title, 70))}</text>',
-        f'<text x="{W - 56}" y="78" font-size="20" text-anchor="end" fill="#6b7280">'
-        f'{len(result.tensions)} tensions · {len(result.consensus)} consensus</text>',
-        f'<text x="{W - 56}" y="106" font-size="16" text-anchor="end" fill="#6b7280">'
-        f'{len(result.participants)} participants · {len(result.claims)} verified quotes</text>',
+        f'role="img" aria-label="{_x(title)}. Tension map for {_x(result.title)}">',
+        f"<title>{_x(title)}</title>",
+        f"<defs><style>{font_face_css(mono=False)}</style></defs>",
+        f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
+        f'<rect width="{W}" height="{band_h}" fill="{COBALT}"/>',
+        f'<g font-family="{_x(SANS)}">',
+        _text(M, base, kicker, 22, ON_BAND_2, 500),
     ]
-    # legend
-    lx = 56
-    for seg, col in colors.items():
-        parts.append(f'<rect x="{lx}" y="140" width="16" height="16" rx="4" fill="{col}"/>')
-        parts.append(f'<text x="{lx + 24}" y="154" font-size="16" fill="#374151">{_x(_trunc(seg, 22))}</text>')
-        lx += 40 + 9 * min(len(seg), 22)
-    cx = 760  # centre axis of the diverging bars
-    half = 300
-    top = 190
-    row_h = 78
-    parts.append(f'<text x="{cx - 10}" y="{top - 8}" font-size="14" text-anchor="end" fill="#9ca3af">'
-                 '← against</text>')
-    parts.append(f'<text x="{cx + 10}" y="{top - 8}" font-size="14" fill="#9ca3af">for →</text>')
-    if not rows:
-        parts.append(f'<text x="56" y="{top + 60}" font-size="24" fill="#6b7280">'
-                     'No tensions above the threshold - see consensus in the report.</text>')
-    max_n = max([max(len(t.side_for.participants), len(t.side_against.participants)) for t in rows] + [1])
-    unit = half / max_n
-    for i, t in enumerate(rows):
-        y = top + i * row_h
-        parts.append(f'<rect x="40" y="{y}" width="{W - 80}" height="{row_h - 12}" rx="14" '
-                     f'fill="{"#ffffff" if i % 2 == 0 else "#f5f3ee"}"/>')
-        parts.append(f'<text x="60" y="{y + 30}" font-size="24" font-weight="700" fill="#111827">'
-                     f'{_x(_trunc(t.label, 26))}</text>')
-        seg_pair = " vs ".join(dict.fromkeys(list(t.side_for.segments) + list(t.side_against.segments)))
-        parts.append(f'<text x="60" y="{y + 54}" font-size="15" fill="#6b7280">'
-                     f'{_x(_trunc(seg_pair, 40))} · strength {t.strength:.0f}</text>')
-        bar_y, bar_h = y + 16, 34
-        # against grows left, for grows right; stacked by segment colour
-        for side, direction in ((t.side_against, -1), (t.side_for, 1)):
-            offset = 0.0
-            for seg, n in side.segments.items():
-                w = n * unit
-                x = cx + offset if direction > 0 else cx - offset - w
-                parts.append(f'<rect x="{x:.1f}" y="{bar_y}" width="{max(w - 2, 1):.1f}" height="{bar_h}" '
-                             f'rx="6" fill="{colors.get(seg, "#9ca3af")}" '
-                             f'opacity="{0.95 if direction > 0 else 0.7}"/>')
-                offset += w
-            total = len(side.participants)
-            tx = cx + offset + 8 if direction > 0 else cx - offset - 8
-            anchor = "start" if direction > 0 else "end"
-            parts.append(f'<text x="{tx:.1f}" y="{bar_y + 23}" font-size="16" text-anchor="{anchor}" '
-                         f'fill="#374151">{total}</text>')
-        parts.append(f'<line x1="{cx}" y1="{y + 8}" x2="{cx}" y2="{y + row_h - 20}" stroke="#111827" '
+    for y, line in zip(head_y, lines, strict=True):
+        parts.append(_text(M, y, line, size, ON_BAND, 800, extra=' letter-spacing="-1"'))
+
+    # --- the picture: one rope per tension
+    footer_y = H - M + 4
+    head_row = band_h + 46
+    rows_top = head_row + 18
+    rows_bottom = footer_y - 40
+    shown = ropes(result, max_rows)
+    x0, x1 = 400, W - M
+    cx = (x0 + x1) // 2
+    half = (x1 - x0) / 2
+    gap, count_w = 14, 64
+
+    # legend (left) and direction labels (centre)
+    lx = M
+    legend_end = cx - gap - text_width("against", 20) - 32
+    legend_items = list(colors.items())
+    for i, (seg, col) in enumerate(legend_items if shown else []):
+        label = truncate(seg, 150, 20)
+        need = 22 + text_width(label, 20) + 20
+        rest = len(legend_items) - i - 1
+        if lx + need > legend_end - (60 if rest else 0):
+            parts.append(_text(lx, head_row, f"+{len(legend_items) - i}", 20, INK_2))
+            break
+        parts.append(f'<circle cx="{lx + 8}" cy="{head_row - 7}" r="8" fill="{col}"/>')
+        parts.append(_text(lx + 22, head_row, label, 20, INK))
+        lx += need
+
+    if not shown:
+        mid = (rows_top + rows_bottom) / 2 + 10
+        parts.append(f'<line x1="{M}" y1="{mid:.0f}" x2="{x1}" y2="{mid:.0f}" stroke="{INK}" stroke-width="4" '
+                     'stroke-linecap="round"/>')
+        parts.append(f'<line x1="{cx}" y1="{mid - 40:.0f}" x2="{cx}" y2="{mid + 40:.0f}" stroke="{INK}" '
                      'stroke-width="2"/>')
-    parts.append(f'<text x="56" y="{H - 30}" font-size="15" fill="#9ca3af">Every quote verified verbatim '
-                 'against its source · generated locally by contradiction-miner</text>')
+        parts.append(_text(M, mid - 28, "No topic crossed the tension threshold", 28, INK, 700))
+        nc = len(result.consensus)
+        msg = (f"{nc} consensus {'topic' if nc == 1 else 'topics'}, {len(result.participants)} participants, "
+               f"{len(result.claims)} verified quotes")
+        parts.append(_text(M, mid + 44, truncate(msg, cx - M - 24, 20), 20, INK_2))
+    else:
+        parts.append(_text(cx - gap, head_row, "against", 20, INK_2, anchor="end"))
+        parts.append(_text(cx + gap, head_row, "for", 20, INK_2))
+        n = len(shown)
+        row_h = min(72.0, (rows_bottom - rows_top) / n)
+        max_n = max(max(len(r.against), len(r.for_)) for r in shown)
+        run = half - gap - count_w
+        step = min(44.0, run / max(max_n, 1))
+        dot_r = max(2.0, (step - 6) / 2 if step >= 24 else step * 0.4)
+        ring = 3 if step >= 24 else max(1.0, step * 0.12)
+        parts.append(f'<line x1="{cx}" y1="{head_row + 8}" x2="{cx}" y2="{rows_top + n * row_h:.0f}" '
+                     f'stroke="{INK}" stroke-width="2"/>')
+        for i, r in enumerate(shown):
+            t = r.tension
+            top = rows_top + i * row_h
+            mid = top + row_h / 2
+            if i:
+                parts.append(f'<line x1="{M}" y1="{top:.0f}" x2="{x1}" y2="{top:.0f}" stroke="{RULE}"/>')
+            parts.append(_text(M, mid - 1, truncate(t.label, x0 - M - 24, 28, 800), 28, INK, 800))
+            parts.append(_text(M, mid + 25, f"strength {t.strength:.0f}", 20, INK_2))
+            # the rope is as long as each team: a diverging bar drawn as a rope
+            reach_a = gap + len(r.against) * step + 8
+            reach_f = gap + len(r.for_) * step + 8
+            parts.append(f'<line x1="{cx - reach_a:.1f}" y1="{mid:.1f}" x2="{cx + reach_f:.1f}" y2="{mid:.1f}" '
+                         f'stroke="{INK}" stroke-width="4" stroke-linecap="round"/>')
+            for team, d, reach in ((r.against, -1, reach_a), (r.for_, 1, reach_f)):
+                for k, (_, seg) in enumerate(team):
+                    x = cx + d * (gap + step / 2 + k * step)
+                    parts.append(f'<circle cx="{x:.1f}" cy="{mid:.1f}" r="{dot_r:.1f}" '
+                                 f'fill="{colors.get(seg, INK_2)}" stroke="{PAPER}" stroke-width="{ring:.1f}"/>')
+                parts.append(_text(cx + d * (reach + 12), mid + 10, str(len(team)), 28, INK, 800,
+                                   anchor="start" if d > 0 else "end",
+                                   extra=' font-variant-numeric="tabular-nums"'))
+        if len(result.tensions) > n:
+            more = len(result.tensions) - n
+            parts.append(_text(x1, head_row, f"+{more} more in the report", 20, INK_2, anchor="end"))
+
+    # --- footer lockup
+    tool_w = text_width(TOOL, 20, 700)
+    fam_w = text_width(FAMILY, 20)
+    parts.append(_text(M, footer_y, TOOL, 20, INK, 700))
+    parts.append(_text(M + tool_w + 20, footer_y, FAMILY, 20, INK_2))
+    parts.append(_text(M + tool_w + fam_w + 40, footer_y, REPO_URL, 20, INK_2))
     parts.append("</g></svg>")
     return "\n".join(parts) + "\n"

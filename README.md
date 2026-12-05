@@ -11,10 +11,12 @@ consensus so the picture stays balanced.
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Dependencies: 0](https://img.shields.io/badge/runtime%20deps-0-success)
 
-![Tension map for the bundled demo corpus](examples/output/tension-map.svg)
+![Share card: Your research splits on 4 topics, drawn as one tug-of-war rope per topic](examples/output/tension-map.svg)
 
-<!-- Demo GIF: record with `vhs docs/demo.tape` (see docs/demo.tape), then uncomment:
-![demo](docs/demo.gif) -->
+The interactive viewer (`tension-map.html`, one self-contained file): filter by segment, topic or
+words, select a rope to jump to its tension, select a quote to see the source lines it came from.
+
+![The tension-map viewer for the bundled demo corpus](docs/tension-map.png)
 
 ## What's New
 
@@ -57,12 +59,24 @@ contradiction-miner analyze interviews/ feedback.csv -s segments.csv -o out/ --r
 Real output of `contradiction-miner demo -o cm-demo` (8 interviews + a 19-row feedback CSV):
 
 ```text
-contradiction-miner 0.1.0: 4 tensions, 2 consensus, 72 verified quotes (0 rejected) from 27 participants
-  1. [ 92.9] notifications: Enterprise are for notifications (6 of 7); SMB are against it (5 of 5)
-  2. [ 83.3] pricing: Enterprise are for pricing (5 of 5); SMB are against it (6 of 6)
-  3. [ 66.7] ai suggestions: Split on ai suggestions within segments: 3 participants for vs 3 against
-  4. [ 60.0] onboarding: Enterprise are for onboarding (5 of 5); SMB are against it (4 of 5)
+contradiction-miner 0.1.0  Quillstack helpdesk interviews (demo)
+
+Your research splits on 4 topics
+27 participants, 72 verified quotes, 0 unverifiable dropped, 2 consensus topics
+
+  topic               against │ for       strength
+  notifications      6 ●●●●●● │ ●●●●●● 6      92.9
+    Enterprise are for notifications (6 of 7); SMB are against it (5 of 5)
+  pricing            6 ●●●●●● │ ●●●●● 5       83.3
+    Enterprise are for pricing (5 of 5); SMB are against it (6 of 6)
+  ai suggestions        3 ●●● │ ●●● 3         66.7
+    Split on ai suggestions within segments: 3 participants for vs 3 against
+  onboarding           4 ●●●● │ ●●●●●● 6      60.0
+    Enterprise are for onboarding (5 of 5); SMB are against it (4 of 5)
 ```
+
+In a colour terminal each dot takes its segment's colour (cobalt for the first segment, orange for the
+second). Colour is off when output is piped or `NO_COLOR` is set.
 
 And an excerpt of `tensions.md`:
 
@@ -226,6 +240,9 @@ PRs welcome, especially lexicon entries and parsers. See [CONTRIBUTING.md](CONTR
 tests, and how to add a rule or source format. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md)
 and report security issues via [SECURITY.md](SECURITY.md).
 
+To record a terminal demo GIF, run `vhs docs/demo.tape` ([vhs](https://github.com/charmbracelet/vhs)).
+The README screenshot in `docs/` is taken from `examples/output/tension-map.html` at 1280x800, 2x.
+
 ## Part of the PM tools family
 
 Local-first, free, MIT tools for product managers and business analysts:
@@ -249,3 +266,7 @@ If contradiction-miner helped you see a disagreement you would have missed, plea
 ## License
 
 [MIT](LICENSE) © 2026 yashkkapilesh
+
+The HTML viewer and share card embed two fonts, bundled in `src/contradiction_miner/assets/fonts/` under the
+SIL Open Font License 1.1: Schibsted Grotesk ([OFL-SchibstedGrotesk.txt](src/contradiction_miner/assets/fonts/OFL-SchibstedGrotesk.txt))
+and JetBrains Mono ([OFL-JetBrainsMono.txt](src/contradiction_miner/assets/fonts/OFL-JetBrainsMono.txt)).
