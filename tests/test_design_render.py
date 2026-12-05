@@ -6,7 +6,7 @@ import unittest
 from unittest import mock
 from xml.etree import ElementTree
 
-from contradiction_miner.design import finding, fit_text, ropes, text_width, truncate, wrap
+from contradiction_miner.design import display_label, finding, fit_text, ropes, text_width, truncate, wrap
 from contradiction_miner.html import to_html
 from contradiction_miner.pipeline import Options, run
 from contradiction_miner.svg import H, W, to_svg
@@ -44,6 +44,16 @@ class TextFittingTests(unittest.TestCase):
         size, lines = fit_text(text * 3, 400, (64, 48), 2)
         self.assertEqual((size, len(lines)), (48, 2))
         self.assertTrue(lines[-1].endswith("…"))
+
+    def test_display_label_is_sentence_case_only_for_display(self):
+        self.assertEqual(display_label("ai suggestions"), "AI suggestions")
+        self.assertEqual(display_label("notifications"), "Notifications")
+        self.assertEqual(display_label("performance / search"), "Performance / search")
+        self.assertEqual(display_label("iOS app"), "iOS app")
+        r = demo()
+        html = to_html(r)
+        self.assertIn(">AI suggestions<", html)
+        self.assertEqual({t.label for t in r.tensions} >= {"ai suggestions"}, True)
 
     def test_finding_words(self):
         r = demo()

@@ -10,7 +10,7 @@ import os
 from typing import TextIO
 
 from . import __version__
-from .design import finding, ropes
+from .design import display_label, finding, ropes
 from .pipeline import Result
 
 WIDTH = 80
@@ -86,7 +86,8 @@ def summary(result: Result, stream: TextIO, color: bool | None = None) -> str:
             f_txt = "".join(f_dots) + f" {len(r.for_)}"
             a_pad = " " * max(0, side_w - (len(str(len(r.against))) + 1 + a_len))
             f_pad = " " * max(0, side_w - (len(str(len(r.for_))) + 1 + f_len))
-            lines.append(f"  {_fit(t.label, 17):<18}{a_pad}{a_txt} {bar} {f_txt}{f_pad} {t.strength:>8.1f}")
+            name = _fit(display_label(t.label), 17)
+            lines.append(f"  {name:<18}{a_pad}{a_txt} {bar} {f_txt}{f_pad} {t.strength:>8.1f}")
             lines.append(st("    " + _fit(t.headline, WIDTH - 4), "2"))
         if seg_code and st.on:
             legend = "  ".join(f"{st(dot, code)} {s}" for s, code in seg_code.items())

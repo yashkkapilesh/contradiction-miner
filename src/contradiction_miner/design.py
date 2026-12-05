@@ -130,6 +130,16 @@ def fit_text(text: str, max_width: float, sizes: tuple[float, ...], max_lines: i
 
 # ---------------------------------------------------------------- words
 
+_ACRONYMS = {"ai", "api", "apis", "sso", "ui", "ux", "sla", "slas", "csv", "crm", "smb", "saas", "faq", "id"}
+
+
+def display_label(label: str) -> str:
+    """Sentence case for display only ("ai suggestions" -> "AI suggestions"); the data keeps its label."""
+    words = [w.upper() if w.lower() in _ACRONYMS else w for w in label.split(" ")]
+    if words and words[0] and words[0] == words[0].lower():
+        words[0] = words[0][0].upper() + words[0][1:]
+    return " ".join(words)
+
 
 def finding(result: Result) -> str:
     """The report's title: the finding, in plain words."""
@@ -143,7 +153,7 @@ def context_line(result: Result) -> str:
     """One sentence of context under the finding."""
     if result.tensions:
         t = result.tensions[0]
-        return f"Strongest pull: {t.label}. {t.headline}."
+        return f"Strongest pull: {display_label(t.label)}. {t.headline}."
     if result.consensus:
         return f"{len(result.consensus)} topic{'s' if len(result.consensus) != 1 else ''} reached consensus."
     return "Not enough opinions on any one topic to call a tension or a consensus."

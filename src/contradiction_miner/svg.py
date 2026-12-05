@@ -19,6 +19,7 @@ from .design import (
     RULE,
     SANS,
     TOOL,
+    display_label,
     finding,
     fit_text,
     font_face_css,
@@ -75,15 +76,15 @@ def to_svg(result: Result, max_rows: int = MAX_ROWS) -> str:
         parts.append(_text(M, y, line, size, ON_BAND, 800, extra=' letter-spacing="-1"'))
 
     # --- the picture: one rope per tension
-    footer_y = H - M + 4
-    head_row = band_h + 46
+    footer_y = H - M
+    head_row = band_h + 42
     rows_top = head_row + 18
-    rows_bottom = footer_y - 40
+    rows_bottom = footer_y - 34
     shown = ropes(result, max_rows)
-    x0, x1 = 400, W - M
+    x0, x1 = M + 264, W - M
     cx = (x0 + x1) // 2
     half = (x1 - x0) / 2
-    gap, count_w = 14, 64
+    gap, count_w = 10, 56
 
     # legend (left) and direction labels (centre)
     lx = M
@@ -115,11 +116,11 @@ def to_svg(result: Result, max_rows: int = MAX_ROWS) -> str:
         parts.append(_text(cx - gap, head_row, "against", 20, INK_2, anchor="end"))
         parts.append(_text(cx + gap, head_row, "for", 20, INK_2))
         n = len(shown)
-        row_h = min(72.0, (rows_bottom - rows_top) / n)
+        row_h = min(80.0, (rows_bottom - rows_top) / n)
         max_n = max(max(len(r.against), len(r.for_)) for r in shown)
         run = half - gap - count_w
-        step = min(44.0, run / max(max_n, 1))
-        dot_r = max(2.0, (step - 6) / 2 if step >= 24 else step * 0.4)
+        step = run / max(max_n, 1)
+        dot_r = max(2.0, min(17.0, (step - 8) / 2) if step >= 24 else step * 0.4)
         ring = 3 if step >= 24 else max(1.0, step * 0.12)
         parts.append(f'<line x1="{cx}" y1="{head_row + 8}" x2="{cx}" y2="{rows_top + n * row_h:.0f}" '
                      f'stroke="{INK}" stroke-width="2"/>')
@@ -129,19 +130,20 @@ def to_svg(result: Result, max_rows: int = MAX_ROWS) -> str:
             mid = top + row_h / 2
             if i:
                 parts.append(f'<line x1="{M}" y1="{top:.0f}" x2="{x1}" y2="{top:.0f}" stroke="{RULE}"/>')
-            parts.append(_text(M, mid - 1, truncate(t.label, x0 - M - 24, 28, 800), 28, INK, 800))
+            parts.append(_text(M, mid - 1, truncate(display_label(t.label), x0 - M - 24, 28, 800), 28, INK, 800))
             parts.append(_text(M, mid + 25, f"strength {t.strength:.0f}", 20, INK_2))
             # the rope is as long as each team: a diverging bar drawn as a rope
-            reach_a = gap + len(r.against) * step + 8
-            reach_f = gap + len(r.for_) * step + 8
+            reach_a = gap + (len(r.against) - 0.5) * step if r.against else 0
+            reach_f = gap + (len(r.for_) - 0.5) * step if r.for_ else 0
             parts.append(f'<line x1="{cx - reach_a:.1f}" y1="{mid:.1f}" x2="{cx + reach_f:.1f}" y2="{mid:.1f}" '
-                         f'stroke="{INK}" stroke-width="4" stroke-linecap="round"/>')
+                         f'stroke="{INK}" stroke-width="4"/>')
             for team, d, reach in ((r.against, -1, reach_a), (r.for_, 1, reach_f)):
                 for k, (_, seg) in enumerate(team):
                     x = cx + d * (gap + step / 2 + k * step)
                     parts.append(f'<circle cx="{x:.1f}" cy="{mid:.1f}" r="{dot_r:.1f}" '
                                  f'fill="{colors.get(seg, INK_2)}" stroke="{PAPER}" stroke-width="{ring:.1f}"/>')
-                parts.append(_text(cx + d * (reach + 12), mid + 10, str(len(team)), 28, INK, 800,
+                parts.append(_text(cx + d * (reach + (dot_r if team else 0) + 12), mid + 10, str(len(team)), 28,
+                                   INK, 800,
                                    anchor="start" if d > 0 else "end",
                                    extra=' font-variant-numeric="tabular-nums"'))
         if len(result.tensions) > n:

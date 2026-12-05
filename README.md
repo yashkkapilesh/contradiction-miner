@@ -65,13 +65,13 @@ Your research splits on 4 topics
 27 participants, 72 verified quotes, 0 unverifiable dropped, 2 consensus topics
 
   topic               against │ for       strength
-  notifications      6 ●●●●●● │ ●●●●●● 6      92.9
+  Notifications      6 ●●●●●● │ ●●●●●● 6      92.9
     Enterprise are for notifications (6 of 7); SMB are against it (5 of 5)
-  pricing            6 ●●●●●● │ ●●●●● 5       83.3
+  Pricing            6 ●●●●●● │ ●●●●● 5       83.3
     Enterprise are for pricing (5 of 5); SMB are against it (6 of 6)
-  ai suggestions        3 ●●● │ ●●● 3         66.7
+  AI suggestions        3 ●●● │ ●●● 3         66.7
     Split on ai suggestions within segments: 3 participants for vs 3 against
-  onboarding           4 ●●●● │ ●●●●●● 6      60.0
+  Onboarding           4 ●●●● │ ●●●●●● 6      60.0
     Enterprise are for onboarding (5 of 5); SMB are against it (4 of 5)
 ```
 

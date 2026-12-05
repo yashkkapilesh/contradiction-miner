@@ -18,6 +18,7 @@ from .design import (
     TOOL,
     Rope,
     context_line,
+    display_label,
     finding,
     font_face_css,
     key_figures,
@@ -102,13 +103,16 @@ h2{font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
 .rope-row[aria-pressed=true] .rname{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .rope{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:56px;container-type:inline-size}
 .rope::after{content:"";position:absolute;left:calc(50% - 1px);top:-8px;bottom:-8px;width:2px;background:var(--ink)}
-.team{display:flex;align-items:center;gap:8px;min-width:0}
+.team{display:flex;align-items:center;gap:10px;min-width:0;--slot:calc((50cqw - 48px) / var(--n));--dd:min(32px,calc(var(--slot) * .74))}
 .team.against{flex-direction:row-reverse;justify-content:flex-start}
-.run{position:relative;display:flex;align-items:center;padding:0 8px}
-.team.for .run{padding-left:12px}.team.against .run{flex-direction:row-reverse;padding-right:12px}
-.run::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 2px);height:4px;border-radius:2px;background:var(--ink)}
-.dot{position:relative;display:block;width:20px;height:20px;width:var(--d);height:var(--d);
---d:min(30px,calc((50cqw - 48px) / var(--n) - 6px));border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--paper);margin:0 3px}
+.run{position:relative;display:flex;align-items:center}
+.team.for .run{padding-left:6px}.team.against .run{flex-direction:row-reverse;padding-right:6px}
+.run::before{content:"";position:absolute;top:calc(50% - 2px);height:4px;background:var(--ink)}
+.team.for .run::before{left:0;right:calc(var(--slot) / 2)}.team.against .run::before{right:0;left:calc(var(--slot) / 2)}
+.dot{position:relative;display:block;flex:none;width:20px;height:20px;width:var(--slot);height:var(--dd)}
+.dot::before{content:"";position:absolute;left:50%;top:0;width:var(--dd);height:var(--dd);transform:translateX(-50%);
+border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--paper)}
+.team.for .cnt{margin-left:calc((var(--dd) - var(--slot)) / 2)}.team.against .cnt{margin-right:calc((var(--dd) - var(--slot)) / 2)}
 .cnt{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 /* controls */
 .controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin:40px 0 8px;padding:24px 0;border-top:1px solid var(--rule)}
@@ -299,10 +303,10 @@ def _team(people: list[tuple[str, str]], cls: str, n_max: int, vars_: dict[str, 
 
 def _rope_row(r: Rope, n_max: int, vars_: dict[str, str]) -> str:
     t = r.tension
-    label = (f"{t.label}, strength {t.strength:.0f}: {len(r.against)} against, {len(r.for_)} for. "
+    label = (f"{display_label(t.label)}, strength {t.strength:.0f}: {len(r.against)} against, {len(r.for_)} for. "
              "Show this tension")
     return (f'<li><button type="button" class="rope-row" data-topic="{_e(t.topic_id)}" aria-pressed="false" '
-            f'aria-label="{_e(label)}"><span class="rl"><span class="rname">{_e(t.label)}</span>'
+            f'aria-label="{_e(label)}"><span class="rl"><span class="rname">{_e(display_label(t.label))}</span>'
             f'<span class="rstr">strength <span class="num">{t.strength:.0f}</span></span></span>'
             f'<span class="rope" style="--n:{n_max}" aria-hidden="true">'
             f'{_team(r.against, "against", n_max, vars_)}{_team(r.for_, "for", n_max, vars_)}</span>'
@@ -367,7 +371,7 @@ def _tensions(result: Result, vars_: dict[str, str]) -> str:
         out.append(
             f'<article class="item tension" id="t-{_e(t.topic_id)}" data-topic="{_e(t.topic_id)}" '
             f'data-segments="{_e("|".join(segs))}">'
-            f'<div class="i-head"><h3 tabindex="-1">{_e(t.label)}{llm_label}</h3>'
+            f'<div class="i-head"><h3 tabindex="-1">{_e(display_label(t.label))}{llm_label}</h3>'
             f'<p class="i-fig"><b class="num">{t.strength:.0f}</b>strength</p></div>'
             f'<p class="i-line">{_e(t.headline)}</p>{llm_sum}'
             f'<div class="sides">{_side("Against", t.side_against, cm, vars_)}'
@@ -392,7 +396,7 @@ def _consensus(result: Result, vars_: dict[str, str]) -> str:
         out.append(
             f'<article class="item consensus" data-topic="{_e(c.topic_id)}" '
             f'data-segments="{_e("|".join(sorted(c.segments)))}">'
-            f'<div class="i-head"><h3>{_e(c.label)}{llm_label}</h3>'
+            f'<div class="i-head"><h3>{_e(display_label(c.label))}{llm_label}</h3>'
             f'<p class="i-fig"><b class="num">{c.agreement:.0%}</b>agree, {mood}</p></div>'
             f'<p class="i-line">{_e(c.headline)}</p>{_segs(c.segments, vars_)}{quotes}</article>')
     if not out:
@@ -409,7 +413,7 @@ def _options(result: Result) -> tuple[str, str]:
             continue
         seen.append(item.topic_id)
         extra = f" ({item.llm_label})" if item.llm_label else ""
-        tops += f'<option value="{_e(item.topic_id)}">{_e(item.label + extra)}</option>'
+        tops += f'<option value="{_e(item.topic_id)}">{_e(display_label(item.label) + extra)}</option>'
     return segs, tops
 
 

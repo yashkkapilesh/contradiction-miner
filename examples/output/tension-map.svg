@@ -6,76 +6,76 @@
 <g font-family="&quot;Schibsted Grotesk&quot;, ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif">
 <text x="64" y="84" font-size="22" font-weight="500" fill="#DCE3FF">Tension map for Quillstack helpdesk interviews (demo)</text>
 <text x="64" y="156" font-size="64" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Your research splits on 4 topics</text>
-<circle cx="72" cy="239" r="8" fill="#2448F5"/>
-<text x="86" y="246" font-size="20" font-weight="400" fill="#111111">Enterprise</text>
-<circle cx="211.89960000000002" cy="239" r="8" fill="#FF6B1A"/>
-<text x="226" y="246" font-size="20" font-weight="400" fill="#111111">SMB</text>
-<text x="754" y="246" font-size="20" font-weight="400" fill="#555555" text-anchor="end">against</text>
-<text x="782" y="246" font-size="20" font-weight="400" fill="#555555">for</text>
-<line x1="768" y1="254" x2="768" y2="530" stroke="#111111" stroke-width="2"/>
-<text x="64" y="296" font-size="28" font-weight="800" fill="#111111">notifications</text>
-<text x="64" y="322" font-size="20" font-weight="400" fill="#555555">strength 93</text>
-<line x1="482.0" y1="297.2" x2="1054.0" y2="297.2" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
-<circle cx="732.0" cy="297.2" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="688.0" cy="297.2" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="644.0" cy="297.2" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="600.0" cy="297.2" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="556.0" cy="297.2" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="512.0" cy="297.2" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<text x="470" y="307" font-size="28" font-weight="800" fill="#111111" text-anchor="end" font-variant-numeric="tabular-nums">6</text>
-<circle cx="804.0" cy="297.2" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="848.0" cy="297.2" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="892.0" cy="297.2" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="936.0" cy="297.2" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="980.0" cy="297.2" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="1024.0" cy="297.2" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<text x="1066" y="307" font-size="28" font-weight="800" fill="#111111" font-variant-numeric="tabular-nums">6</text>
-<line x1="64" y1="330" x2="1136" y2="330" stroke="#E4E4E4"/>
-<text x="64" y="363" font-size="28" font-weight="800" fill="#111111">pricing</text>
-<text x="64" y="389" font-size="20" font-weight="400" fill="#555555">strength 83</text>
-<line x1="482.0" y1="363.8" x2="1010.0" y2="363.8" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
-<circle cx="732.0" cy="363.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="688.0" cy="363.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="644.0" cy="363.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="600.0" cy="363.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="556.0" cy="363.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="512.0" cy="363.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<text x="470" y="374" font-size="28" font-weight="800" fill="#111111" text-anchor="end" font-variant-numeric="tabular-nums">6</text>
-<circle cx="804.0" cy="363.8" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="848.0" cy="363.8" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="892.0" cy="363.8" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="936.0" cy="363.8" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="980.0" cy="363.8" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<text x="1022" y="374" font-size="28" font-weight="800" fill="#111111" font-variant-numeric="tabular-nums">5</text>
-<line x1="64" y1="397" x2="1136" y2="397" stroke="#E4E4E4"/>
-<text x="64" y="429" font-size="28" font-weight="800" fill="#111111">ai suggestions</text>
+<circle cx="72" cy="235" r="8" fill="#2448F5"/>
+<text x="86" y="242" font-size="20" font-weight="400" fill="#111111">Enterprise</text>
+<circle cx="211.89960000000002" cy="235" r="8" fill="#FF6B1A"/>
+<text x="226" y="242" font-size="20" font-weight="400" fill="#111111">SMB</text>
+<text x="722" y="242" font-size="20" font-weight="400" fill="#555555" text-anchor="end">against</text>
+<text x="742" y="242" font-size="20" font-weight="400" fill="#555555">for</text>
+<line x1="732" y1="250" x2="732" y2="532" stroke="#111111" stroke-width="2"/>
+<text x="64" y="293" font-size="28" font-weight="800" fill="#111111">Notifications</text>
+<text x="64" y="319" font-size="20" font-weight="400" fill="#555555">strength 93</text>
+<line x1="412.2" y1="294.0" x2="1051.8" y2="294.0" stroke="#111111" stroke-width="4"/>
+<circle cx="693.8" cy="294.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="637.5" cy="294.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="581.2" cy="294.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="524.8" cy="294.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="468.5" cy="294.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="412.2" cy="294.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<text x="383" y="304" font-size="28" font-weight="800" fill="#111111" text-anchor="end" font-variant-numeric="tabular-nums">6</text>
+<circle cx="770.2" cy="294.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="826.5" cy="294.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="882.8" cy="294.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="939.2" cy="294.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="995.5" cy="294.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="1051.8" cy="294.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<text x="1081" y="304" font-size="28" font-weight="800" fill="#111111" font-variant-numeric="tabular-nums">6</text>
+<line x1="64" y1="328" x2="1136" y2="328" stroke="#E4E4E4"/>
+<text x="64" y="361" font-size="28" font-weight="800" fill="#111111">Pricing</text>
+<text x="64" y="387" font-size="20" font-weight="400" fill="#555555">strength 83</text>
+<line x1="412.2" y1="362.0" x2="995.5" y2="362.0" stroke="#111111" stroke-width="4"/>
+<circle cx="693.8" cy="362.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="637.5" cy="362.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="581.2" cy="362.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="524.8" cy="362.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="468.5" cy="362.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="412.2" cy="362.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<text x="383" y="372" font-size="28" font-weight="800" fill="#111111" text-anchor="end" font-variant-numeric="tabular-nums">6</text>
+<circle cx="770.2" cy="362.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="826.5" cy="362.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="882.8" cy="362.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="939.2" cy="362.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="995.5" cy="362.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<text x="1024" y="372" font-size="28" font-weight="800" fill="#111111" font-variant-numeric="tabular-nums">5</text>
+<line x1="64" y1="396" x2="1136" y2="396" stroke="#E4E4E4"/>
+<text x="64" y="429" font-size="28" font-weight="800" fill="#111111">AI suggestions</text>
 <text x="64" y="455" font-size="20" font-weight="400" fill="#555555">strength 67</text>
-<line x1="614.0" y1="430.2" x2="922.0" y2="430.2" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
-<circle cx="732.0" cy="430.2" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="688.0" cy="430.2" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="644.0" cy="430.2" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<text x="602" y="440" font-size="28" font-weight="800" fill="#111111" text-anchor="end" font-variant-numeric="tabular-nums">3</text>
-<circle cx="804.0" cy="430.2" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="848.0" cy="430.2" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="892.0" cy="430.2" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<text x="934" y="440" font-size="28" font-weight="800" fill="#111111" font-variant-numeric="tabular-nums">3</text>
+<line x1="581.2" y1="430.0" x2="882.8" y2="430.0" stroke="#111111" stroke-width="4"/>
+<circle cx="693.8" cy="430.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="637.5" cy="430.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="581.2" cy="430.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<text x="552" y="440" font-size="28" font-weight="800" fill="#111111" text-anchor="end" font-variant-numeric="tabular-nums">3</text>
+<circle cx="770.2" cy="430.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="826.5" cy="430.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="882.8" cy="430.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<text x="912" y="440" font-size="28" font-weight="800" fill="#111111" font-variant-numeric="tabular-nums">3</text>
 <line x1="64" y1="464" x2="1136" y2="464" stroke="#E4E4E4"/>
-<text x="64" y="496" font-size="28" font-weight="800" fill="#111111">onboarding</text>
-<text x="64" y="522" font-size="20" font-weight="400" fill="#555555">strength 60</text>
-<line x1="570.0" y1="496.8" x2="1054.0" y2="496.8" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
-<circle cx="732.0" cy="496.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="688.0" cy="496.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="644.0" cy="496.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="600.0" cy="496.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<text x="558" y="507" font-size="28" font-weight="800" fill="#111111" text-anchor="end" font-variant-numeric="tabular-nums">4</text>
-<circle cx="804.0" cy="496.8" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="848.0" cy="496.8" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="892.0" cy="496.8" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="936.0" cy="496.8" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="980.0" cy="496.8" r="19.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
-<circle cx="1024.0" cy="496.8" r="19.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
-<text x="1066" y="507" font-size="28" font-weight="800" fill="#111111" font-variant-numeric="tabular-nums">6</text>
-<text x="64" y="570" font-size="20" font-weight="700" fill="#111111">contradiction-miner</text>
-<text x="293" y="570" font-size="20" font-weight="400" fill="#555555">Part of the PM tools family</text>
-<text x="562" y="570" font-size="20" font-weight="400" fill="#555555">github.com/yashkkapilesh/contradiction-miner</text>
+<text x="64" y="497" font-size="28" font-weight="800" fill="#111111">Onboarding</text>
+<text x="64" y="523" font-size="20" font-weight="400" fill="#555555">strength 60</text>
+<line x1="524.8" y1="498.0" x2="1051.8" y2="498.0" stroke="#111111" stroke-width="4"/>
+<circle cx="693.8" cy="498.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="637.5" cy="498.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="581.2" cy="498.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="524.8" cy="498.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<text x="496" y="508" font-size="28" font-weight="800" fill="#111111" text-anchor="end" font-variant-numeric="tabular-nums">4</text>
+<circle cx="770.2" cy="498.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="826.5" cy="498.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="882.8" cy="498.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="939.2" cy="498.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="995.5" cy="498.0" r="17.0" fill="#2448F5" stroke="#FFFFFF" stroke-width="3.0"/>
+<circle cx="1051.8" cy="498.0" r="17.0" fill="#FF6B1A" stroke="#FFFFFF" stroke-width="3.0"/>
+<text x="1081" y="508" font-size="28" font-weight="800" fill="#111111" font-variant-numeric="tabular-nums">6</text>
+<text x="64" y="566" font-size="20" font-weight="700" fill="#111111">contradiction-miner</text>
+<text x="293" y="566" font-size="20" font-weight="400" fill="#555555">Part of the PM tools family</text>
+<text x="562" y="566" font-size="20" font-weight="400" fill="#555555">github.com/yashkkapilesh/contradiction-miner</text>
 </g></svg>
