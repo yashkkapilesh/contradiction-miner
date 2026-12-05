@@ -27,6 +27,7 @@ from .design import (
 )
 from .models import Claim, Side
 from .pipeline import Result
+from .presentation import enhance_report
 from .report import LLM_TAG, badge_markdown
 
 CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; "
@@ -417,6 +418,7 @@ def _options(result: Result) -> tuple[str, str]:
     return segs, tops
 
 
+@enhance_report
 def to_html(result: Result) -> str:
     data = result.to_dict()
     vars_ = segment_vars(result)
